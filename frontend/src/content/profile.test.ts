@@ -1,16 +1,19 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { profile, type Role } from "./profile";
 
-const kb = (file: string) => readFileSync(path.resolve(__dirname, "../../../knowledge_base", file), "utf-8");
+const kbDir = path.resolve(__dirname, "../../../knowledge_base");
+const kb = (file: string) => readFileSync(path.join(kbDir, file), "utf-8");
+// The knowledge base is private and not in the public repo: tests that compare against it skip on a fresh clone.
+const kbIt = existsSync(kbDir) ? it : it.skip;
 
 describe("profile content matches the knowledge base", () => {
   it("has no unfilled placeholders", () => {
     expect(JSON.stringify(profile)).not.toMatch(/\[URL to add\]|TODO|TBD/i);
   });
 
-  it("lists the four certifications with the names used in the knowledge base", () => {
+  kbIt("lists the four certifications with the names used in the knowledge base", () => {
     const certs = kb("certifications.md");
     expect(profile.certifications).toHaveLength(4);
     for (const c of profile.certifications) {
@@ -22,7 +25,7 @@ describe("profile content matches the knowledge base", () => {
     expect(JSON.stringify(profile.education)).not.toMatch(/%/);
   });
 
-  it("agrees with the recruiter FAQ and availability documents", () => {
+  kbIt("agrees with the recruiter FAQ and availability documents", () => {
     expect(kb("recruiter_faq.md")).toContain("45 days");
     expect(profile.stats.some((s) => s.value === "45 days")).toBe(true);
     const avail = kb("interview_availability.md");
@@ -44,7 +47,7 @@ describe("profile content matches the knowledge base", () => {
     expect(current.period).toMatch(/last 2 years/);
   });
 
-  it("education entries exist in the knowledge base", () => {
+  kbIt("education entries exist in the knowledge base", () => {
     const edu = kb("education.md");
     for (const e of profile.education) {
       expect(edu).toContain(e.institution);
