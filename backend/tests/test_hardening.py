@@ -19,13 +19,6 @@ from tests.test_schedule import GOOD, NOW, env, make_client, submit  # noqa: F40
 SID = "session-hard-0001"
 
 
-@pytest.fixture(autouse=True)
-def fresh_limiter():
-    limiter.reset()
-    yield
-    limiter.reset()
-
-
 def settings(monkeypatch, **kv):
     for k, v in kv.items():
         monkeypatch.setenv(k.upper(), str(v))

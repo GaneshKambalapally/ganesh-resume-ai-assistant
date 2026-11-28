@@ -3,6 +3,16 @@ import os
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    """Rate-limit counters are process-wide; every test starts with empty ones."""
+    from app.ratelimit import limiter
+
+    limiter.reset()
+    yield
+    limiter.reset()
+
+
 def require_private_corpus() -> None:
     """The profile documents are private and not in the public repo: tests that need them skip on a fresh clone.
     Put your own PDFs in pdfs_corrected/ (see README) to run them."""
