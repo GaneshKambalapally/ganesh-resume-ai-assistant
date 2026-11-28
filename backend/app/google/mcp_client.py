@@ -10,6 +10,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 from app.availability import Interval
+from app.google import alerts
 from app.config import BACKEND_DIR
 
 TIMEOUT_S = 25
@@ -34,9 +35,11 @@ async def call_tool(name: str, args: dict, timeout: float = TIMEOUT_S) -> dict:
 
     try:
         return await asyncio.wait_for(go(), timeout)
-    except CalendarUnavailable:
+    except CalendarUnavailable as exc:
+        alerts.maybe_alert(str(exc))
         raise
     except Exception as exc:
+        alerts.maybe_alert(str(exc))
         raise CalendarUnavailable(str(exc)) from exc
 
 
@@ -66,7 +69,9 @@ async def fetch_busy(lo: datetime, hi: datetime) -> list[Interval]:
     lo, hi = lo.astimezone(timezone.utc), hi.astimezone(timezone.utc)
     try:
         return await asyncio.wait_for(_call(lo, hi), TIMEOUT_S)
-    except CalendarUnavailable:
+    except CalendarUnavailable as exc:
+        alerts.maybe_alert(str(exc))
         raise
     except Exception as exc:  # timeout, server crash, not authorised
+        alerts.maybe_alert(str(exc))
         raise CalendarUnavailable(str(exc)) from exc

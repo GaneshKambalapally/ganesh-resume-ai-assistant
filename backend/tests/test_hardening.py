@@ -199,3 +199,49 @@ def test_injection_text_in_form_fields_is_inert(env):
         mail = emails.confirmation(row)
         assert "<script>" not in mail.html and "Bcc:" not in mail.subject
         assert submit(c, email="a@b.co\r\nBcc: attacker@evil.test", time="19:30").status_code == 422
+
+
+# ---------------------------------------------------------------- Google sign-in expiry alert
+def test_google_auth_problem_alerts_owner_once(monkeypatch):
+    from app.google import alerts
+
+    class Spy:
+        def __init__(self):
+            self.sent = []
+
+        def send_owner(self, text, request_id="", kind="decision"):
+            self.sent.append((kind, text))
+            return True
+
+    spy = Spy()
+    runtime.configure(notifier_=spy)
+    monkeypatch.setenv("GOOGLE_FAKE_BUSY_FILE", "")
+    get_settings.cache_clear()
+    alerts.reset_throttle()
+    try:
+        assert alerts.maybe_alert("Google consent expired or was revoked (run it again)", now=1000.0) is True
+        assert alerts.maybe_alert("Google consent expired or was revoked", now=2000.0) is False  # throttled
+        assert alerts.maybe_alert("Google consent expired or was revoked", now=1000.0 + alerts.THROTTLE_S + 1) is True
+        assert alerts.maybe_alert("connection timed out", now=10**9) is False  # not an authorisation problem
+        assert len(spy.sent) == 2 and spy.sent[0][0] == "info" and "sign-in needs attention" in spy.sent[0][1]
+    finally:
+        alerts.reset_throttle()
+        get_settings.cache_clear()
+
+
+def test_calendar_error_in_mcp_call_triggers_the_alert(monkeypatch):
+    import asyncio
+
+    from app.google import alerts, mcp_client
+
+    seen = []
+    monkeypatch.setattr(alerts, "maybe_alert", lambda text, now=None: seen.append(text) or True)
+
+    async def broken(lo, hi):
+        raise mcp_client.CalendarUnavailable("Google consent expired or was revoked")
+
+    monkeypatch.setattr(mcp_client, "_call", broken)
+    now = datetime.now(timezone.utc)
+    with pytest.raises(mcp_client.CalendarUnavailable):
+        asyncio.run(mcp_client.fetch_busy(now, now + timedelta(hours=1)))
+    assert seen and "consent expired" in seen[0]

@@ -68,7 +68,7 @@ Requests that are decided or expired are deleted automatically after `RETENTION_
 |---|---|---|
 | Groq rate limit or outage | The next model in `GROQ_FALLBACK_MODELS` answers; if all fail, "The assistant is busy right now" | Wait, or add another Groq model to the fallback list |
 | Qdrant down | The chat gives a friendly error | Check the Qdrant cluster status; the site itself stays up |
-| Google token expired (every 7 days while the consent screen is in Testing) | Availability says the calendar could not be checked | Re-run `python -m app.google.consent` or publish the consent screen to production |
+| Google token expired (every 7 days while the consent screen is in Testing) | Availability says the calendar could not be checked | You get a Telegram alert ("Google sign-in needs attention", at most one per 12 hours; the API also checks every 6 hours). Re-run `python -m app.google.consent`, then update the `GOOGLE_TOKEN_JSON` secret on the host. Publishing the consent screen to production removes the 7-day expiry. |
 | Telegram down | The request is still stored; you only get the fallback email | Use the email links |
 | Database down | The form shows a friendly error; chat still works | Check Supabase (free projects pause after a week idle: click Restore) |
 | API asleep (free host) | The first chat after a quiet period is slow | Add a free uptime monitor pinging `/health` every 5 minutes |

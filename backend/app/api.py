@@ -18,6 +18,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel
 
 from app import retention, runtime
+from app.google import alerts as google_alerts
 from app.config import get_settings
 from app.guard import REFUSE_LEAK, SESSION_ID_RE, UsageLimits, check_input, leaks_prompt
 from app.notify import get_notifier
@@ -79,9 +80,9 @@ async def lifespan(app: FastAPI):
             logging.getLogger("chat").warning("Telegram webhook not registered: %s", type(exc).__name__)
     app.state.agent = app.state.agent_override or build_agent(checkpointer=InMemorySaver(), scheduling_stubs=True, fallbacks=fallback_models())
     app.state.limits = UsageLimits(s.session_message_cap, s.daily_message_cap)
-    job = asyncio.create_task(retention.run_forever()) if app.state.configure_runtime else None
+    jobs = [asyncio.create_task(retention.run_forever()), asyncio.create_task(google_alerts.watch_google())] if app.state.configure_runtime else []
     yield
-    if job:
+    for job in jobs:
         job.cancel()
 
 
