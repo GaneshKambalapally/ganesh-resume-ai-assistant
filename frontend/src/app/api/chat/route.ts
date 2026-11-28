@@ -37,11 +37,16 @@ export async function POST(req: Request) {
   try {
     const upstream = await fetch(`${backend.replace(/\/$/, "")}/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-for": req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "",
+        "x-proxy-secret": process.env.PROXY_SECRET ?? "",
+      },
       body: JSON.stringify({ message, sessionId: body.sessionId }),
       signal: AbortSignal.any([req.signal, AbortSignal.timeout(BACKEND_TIMEOUT_MS)]),
       cache: "no-store",
     });
+    if (upstream.status === 429) return errorStream("You are sending messages quickly. Please wait a minute and try again.");
     if (!upstream.ok || !upstream.body) {
       return errorStream("The assistant is unavailable right now. Please try again, or email ganeshkambalapally@gmail.com.");
     }

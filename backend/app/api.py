@@ -10,17 +10,18 @@ import logging
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from langchain_core.messages import AIMessage, AIMessageChunk, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel
 
-from app import runtime
+from app import retention, runtime
 from app.config import get_settings
 from app.guard import REFUSE_LEAK, SESSION_ID_RE, UsageLimits, check_input, leaks_prompt
 from app.notify import get_notifier
+from app.ratelimit import guard
 from app.rag.agent import build_agent, fallback_models
 from app.requests_store import MemoryStore, PgStore
 from app.schedule_api import router as schedule_router
@@ -78,7 +79,10 @@ async def lifespan(app: FastAPI):
             logging.getLogger("chat").warning("Telegram webhook not registered: %s", type(exc).__name__)
     app.state.agent = app.state.agent_override or build_agent(checkpointer=InMemorySaver(), scheduling_stubs=True, fallbacks=fallback_models())
     app.state.limits = UsageLimits(s.session_message_cap, s.daily_message_cap)
+    job = asyncio.create_task(retention.run_forever()) if app.state.configure_runtime else None
     yield
+    if job:
+        job.cancel()
 
 
 def create_app(agent=None, configure_runtime: bool = True) -> FastAPI:
@@ -90,13 +94,29 @@ def create_app(agent=None, configure_runtime: bool = True) -> FastAPI:
     s = get_settings()
     app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in s.cors_origins.split(",") if o.strip()], allow_methods=["POST", "GET"], allow_headers=["*"])
 
+    @app.exception_handler(Exception)
+    async def unexpected_error(request: Request, exc: Exception):
+        log.exception("unhandled error on %s", request.url.path)  # details stay in the log, never in the response
+        return JSONResponse({"error": "Something went wrong on the server. Please try again in a moment.", "alternatives": []}, status_code=500)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        resp = await call_next(request)
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "no-referrer")
+        resp.headers.setdefault("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'")
+        return resp
+
     @app.get("/health")
     def health():
         return {"status": "ok"}
 
     @app.post("/chat")
-    async def chat(req: ChatRequest):
+    async def chat(req: ChatRequest, request: Request):
         s = get_settings()
+        if (denied := guard(request, "chat", [(s.chat_per_ip_minute, 60), (s.chat_per_ip_hour, 3600)])) is not None:
+            return denied
         message = req.message.strip()
         if not message:
             return JSONResponse({"error": "Message is required"}, status_code=400)

@@ -17,6 +17,7 @@ export async function POST(req: Request) {
       headers: {
         "Content-Type": "application/json",
         "x-forwarded-for": req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "",
+        "x-proxy-secret": process.env.PROXY_SECRET ?? "",
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(30_000),

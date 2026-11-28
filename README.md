@@ -10,6 +10,8 @@ A one-page resume site with a chat assistant that:
 
 **Stack:** Next.js 16 (TypeScript, Tailwind) | FastAPI | LangChain 1.x with Groq | FastEmbed + Qdrant (hybrid search) | Postgres (Supabase) | Google Calendar and Gmail through a small MCP server | Telegram bot.
 
+Operations: [`docs/RUNBOOK.md`](docs/RUNBOOK.md) (rotate keys, update content, repair a stuck request, deploy checklist).
+
 The build is staged: see [`docs/STAGES.md`](docs/STAGES.md) (tasks and status), [`docs/PLAN.md`](docs/PLAN.md) (architecture and decisions) and [`CLAUDE.md`](CLAUDE.md) (working notes for contributors and AI assistants).
 
 ## Run locally
@@ -32,7 +34,7 @@ copy .env.example .env      # then fill in the keys (see below)
 uvicorn app.api:app --port 8000
 ```
 
-`ragas` must be installed with `--no-deps` on Python 3.14 (its `scikit-network` dependency does not build there).
+Evaluation tooling (RAGAS) is optional and lives in `requirements-eval.txt`; on Python 3.14 install `ragas` with `--no-deps` (its `scikit-network` dependency does not build there).
 
 ## Your own profile data
 
@@ -54,6 +56,7 @@ Tests that need these documents skip themselves when they are absent.
 | Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALENDAR_ID`; run `python -m app.google.consent` once |
 | Approval | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (run `python -m app.telegram_setup`), `APPROVAL_SIGNING_SECRET`, `PUBLIC_BASE_URL` |
 | Owner | `OWNER_EMAIL`, `OWNER_PHONE` (email signature and reply-to) |
+| Production | `PROXY_SECRET` (same value on the website and the API), `GOOGLE_TOKEN_JSON` (hosting secret instead of the token file) |
 
 Never commit `.env`; `.env.example` is the template.
 

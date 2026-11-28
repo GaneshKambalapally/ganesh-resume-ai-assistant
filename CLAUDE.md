@@ -15,7 +15,7 @@ Web-based resume for Ganesh Kambalapally with an AI chat assistant. The assistan
 
 ## Current state
 
-Stages 1-6 are built and approved (Stage 6 was last verified live: approval creates the calendar event and sends the acceptance email). Stage 7 (hardening and deployment) is next. The repo is public, so private data must stay out of it (see Repository policy).
+Stages 1-6 are built and approved (Stage 6 was verified live: approval creates the calendar event and sends the acceptance email). Stage 7 (hardening and deployment) is in progress: rate limits, `PROXY_SECRET`, security headers, retention, privacy page, CI, Dockerfile and `docs/RUNBOOK.md` are built; hosting accounts, Turnstile and the production deploy wait on the owner (see the status note in `docs/STAGES.md`). The repo is public, so private data must stay out of it (see Repository policy).
 
 ## Commands
 
@@ -26,7 +26,7 @@ Frontend (run from `frontend/`):
 - Run `npm run build` and `npm run dev` in separate cycles: stop the dev server and `rm -rf .next` before restarting dev after a build, or it serves stale CSS.
 
 Backend (from `backend/`, Python 3.14; activate `.venv`; set `PYTHONIOENCODING=utf-8` on Windows):
-- Setup: `pip install -r requirements.txt`, copy `.env.example` to `.env`, fill it. `ragas` was installed with `--no-deps` (its `scikit-network` dependency does not build on 3.14); do not reinstall it with dependencies.
+- Setup: `pip install -r requirements.txt`, copy `.env.example` to `.env`, fill it. RAGAS and its helpers live in `requirements-eval.txt` (not needed to run or deploy); it was installed with `--no-deps` (its `scikit-network` dependency does not build on 3.14), so do not reinstall it with dependencies.
 - `uvicorn app.api:app --port 8000` serves the API. The first start takes about 30 s (models and database).
 - `python -m pytest -q` runs everything (about 3 minutes; the real MCP subprocess tests are slow). Tests use a throwaway local Qdrant, a scripted fake LLM, an in-memory store and a fake outbox file, so they need no keys and send nothing. Tests needing the private corpus skip when `pdfs_corrected/` has no PDFs.
 - `python -m app.rag.ingest [--recreate]` indexes `pdfs_corrected/*.pdf` (regenerate them from `knowledge_base/*.md` with `python scripts/md2pdf.py` first when the markdown changed). Qdrant Cloud if `QDRANT_URL` is set, else local `.qdrant_local/`.
@@ -42,6 +42,7 @@ Backend (from `backend/`, Python 3.14; activate `.venv`; set `PYTHONIOENCODING=u
 **Backend modules (`backend/app/`)**
 - `api.py`: FastAPI app, `/chat` SSE streaming, lifespan wiring (store, notifier, agent, Telegram webhook registration). `guard.py`: input guard (length, injection patterns), prompt-leak output check, per-session (20) and per-day (500) caps.
 - `rag/`: `loader.py` (PyMuPDF) -> `chunking.py` (300/100) -> `enrich.py` (metadata, "Document | Section" header, keyword line) -> `store.py` (FastEmbed bge-small dense + BM25 sparse, one Qdrant collection, payload indexes) -> `retriever.py` (strips the owner's name, hybrid search, neighbour expansion) -> `agent.py` (LangChain `create_agent`; `search_profile`, `check_availability`, `current_datetime`, `propose_schedule_form`; `ModelFallbackMiddleware`; in-memory checkpointer per session).
+- `ratelimit.py` (per-IP limits; `PROXY_SECRET` check and forwarded-address trust), `retention.py` (deletes old requests).
 - Booking: `availability.py` (pure rules engine: IST 9-12 and 18-21, 24 h notice, busy overlap, nearest alternatives), `scheduling.py` (agent tools; busy = calendar plus held requests), `schedule_api.py` (`POST /schedule`, `GET /schedule/{id}/status`, signed approve/reject page, `POST /webhooks/telegram`), `requests_store.py` (state machine PENDING/APPROVED/REJECTED/EXPIRED/CANCELLED; Postgres and in-memory stores; advisory-locked insert), `approvals.py` (HMAC tokens), `notify.py` (Telegram message with buttons, or a log line), `actions.py` (after a decision: calendar event, then email; each step recorded on the request so retries never duplicate; Retry button on failure), `emails.py` (wording), `runtime.py` (process-wide store and notifier).
 - Google: `google/auth.py`, `google/consent.py`, `google/mcp_client.py` (spawns the MCP server over stdio per call), `mcp_server/calendar_server.py` (tools `get_free_busy`, `create_event` with event id = request id, `send_email`). `GOOGLE_FAKE_BUSY_FILE` and `GOOGLE_FAKE_OUTBOX_FILE` replace Google with files in dev and tests.
 - Migrations are plain SQL in `backend/migrations/`, applied at startup by `PgStore.init_schema`.

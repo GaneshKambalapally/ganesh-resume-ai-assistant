@@ -21,6 +21,7 @@ from app.approvals import InvalidToken, make_token, verify_token
 from app.config import get_settings
 from app.google.mcp_client import CalendarUnavailable, fetch_busy
 from app.notify import owner_message, webhook_secret
+from app.ratelimit import client_ip, guard
 from app.requests_store import APPROVED, EXPIRED, PENDING, REJECTED, ScheduleRequest
 
 log = logging.getLogger("schedule")
@@ -53,11 +54,6 @@ def _err(message: str, status: int, alternatives: list[str] | None = None) -> JS
     return JSONResponse({"error": message, "alternatives": alternatives or []}, status_code=status)
 
 
-def _client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for", "")
-    return (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else ""))[:64]
-
-
 def _db(fn, *args):
     return asyncio.to_thread(fn, *args)
 
@@ -84,6 +80,8 @@ async def _alternatives(anchor: datetime, visitor: ZoneInfo, now: datetime) -> l
 @router.post("/schedule")
 async def submit(body: ScheduleIn, request: Request, background: BackgroundTasks):
     s = get_settings()
+    if (denied := guard(request, "schedule", [(s.schedule_per_ip_hour, 3600)])) is not None:
+        return denied
     now = scheduling._now()
     org, role, email = body.organisation.strip(), body.role.strip(), body.email.strip()
     if not (org and role) or len(org) > 120 or len(role) > 120:
@@ -98,7 +96,7 @@ async def submit(body: ScheduleIn, request: Request, background: BackgroundTasks
     except Exception:
         return _err("Please check the date, time and timezone.", 422)
 
-    ip = _client_ip(request)
+    ip = client_ip(request)
     await _db(runtime.store.expire_due, now)
     if await _db(runtime.store.count_pending, email, "") >= s.max_pending_per_email:
         return _err(f"You already have pending requests. Please wait for Ganesh's reply, or {_contact()}.", 429)
@@ -140,7 +138,9 @@ async def submit(body: ScheduleIn, request: Request, background: BackgroundTasks
 
 
 @router.get("/schedule/{request_id}/status")
-async def status(request_id: str):
+async def status(request_id: str, request: Request):
+    if (denied := guard(request, "status", [(get_settings().status_per_ip_minute, 60)])) is not None:
+        return denied
     await _db(runtime.store.expire_due, scheduling._now())
     r = await _db(runtime.store.get, request_id)
     if not r:

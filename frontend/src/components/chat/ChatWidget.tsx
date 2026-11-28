@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { OPEN_CHAT_EVENT } from "../OpenChatButton";
 import { MessageBubble } from "./MessageBubble";
 import { useChatStream } from "./useChatStream";
@@ -180,6 +181,12 @@ export function ChatWidget() {
               Send
             </button>
           </form>
+          <p className="border-t border-border bg-surface px-3 pb-2 pt-1 text-[11px] leading-snug text-muted">
+            AI assistant: answers can be wrong. Messages are processed by an AI provider, so please do not share sensitive details.{" "}
+            <Link href="/privacy" className="underline">
+              Privacy
+            </Link>
+          </p>
         </section>
       )}
     </>

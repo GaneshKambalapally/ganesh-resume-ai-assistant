@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     google_scopes: str = "https://www.googleapis.com/auth/calendar.freebusy,https://www.googleapis.com/auth/calendar.events,https://www.googleapis.com/auth/gmail.send"  # comma-separated
     google_fake_outbox_file: str = ""  # dev/test only: events and emails are appended here as JSON lines instead of being sent
     google_token_file: str = ".google_token.json"
+    google_token_json: str = ""  # hosting: the token file content as a secret (the disk is not persistent there)
     google_fake_busy_file: str = ""  # dev/test only: JSON list of busy intervals used instead of the real calendar
 
     # interview availability rules (owner's)
@@ -69,7 +70,13 @@ class Settings(BaseSettings):
     session_message_cap: int = 20  # messages one chat session may send
     daily_message_cap: int = 500  # messages the whole site may send per day (spend guard); 0 = unlimited
     agent_recursion_limit: int = 12  # about 4 tool calls (each is a model step plus a tool step)
-    cors_origins: str = "http://localhost:3000,http://localhost:3001"
+    cors_origins: str = ""  # browsers talk to the website, which proxies to this API, so no origin needs direct access
+    proxy_secret: str = ""  # shared with the website (PROXY_SECRET); when set, /chat and /schedule only accept calls carrying it
+    chat_per_ip_minute: int = 12
+    chat_per_ip_hour: int = 80
+    schedule_per_ip_hour: int = 6  # form submissions
+    status_per_ip_minute: int = 30  # status polling (the widget polls every 8 seconds)
+    retention_days: int = 90  # decided or expired scheduling requests are deleted after this many days
 
     @property
     def docs_path(self) -> Path:

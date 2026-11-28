@@ -51,6 +51,7 @@ class Store(Protocol):
     def count_pending(self, email: str = "", ip: str = "") -> int: ...
     def has_active(self, email: str, start_utc: datetime) -> bool: ...
     def record_action(self, id: str, **fields) -> None: ...
+    def delete_older_than(self, cutoff: datetime) -> int: ...
 
 
 def _overlaps(r: ScheduleRequest, lo: datetime, hi: datetime) -> bool:
@@ -95,6 +96,14 @@ class MemoryStore:
 
     def count_pending(self, email="", ip=""):
         return sum(1 for x in self._rows.values() if x.status == PENDING and ((email and x.email.lower() == email.lower()) or (ip and x.client_ip == ip)))
+
+    def delete_older_than(self, cutoff):
+        """Delete decided or expired requests created before `cutoff` (visitor emails are personal data)."""
+        with self._lock:
+            old = [i for i, x in self._rows.items() if x.status != PENDING and x.created_at < cutoff]
+            for i in old:
+                del self._rows[i]
+            return len(old)
 
     def record_action(self, id, **fields):
         assert set(fields) <= set(ACTION_FIELDS)
@@ -184,3 +193,7 @@ class PgStore:
         sets = ", ".join(f"{k} = %s" for k in fields)
         with self._conn() as c:
             c.execute(f"UPDATE scheduling_requests SET {sets} WHERE id = %s", (*fields.values(), id))
+
+    def delete_older_than(self, cutoff):
+        with self._conn() as c:
+            return c.execute("DELETE FROM scheduling_requests WHERE status <> 'PENDING' AND created_at < %s", (cutoff,)).rowcount

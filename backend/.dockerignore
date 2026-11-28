@@ -1,0 +1,9 @@
+.venv
+.env
+.env.*
+!.env.example
+.qdrant_local
+.google_token.json
+__pycache__
+.pytest_cache
+tests

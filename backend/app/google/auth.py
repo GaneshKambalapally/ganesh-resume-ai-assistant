@@ -37,10 +37,11 @@ def client_config() -> dict:
 
 
 def load_credentials() -> Credentials:
-    path = token_path()
-    if not path.exists():
+    raw = get_settings().google_token_json  # hosting: the token is a secret, not a file (refreshed in memory only)
+    path = None if raw else token_path()
+    if path is not None and not path.exists():
         raise NotAuthorized("Google Calendar is not connected yet (run `python -m app.google.consent`).")
-    info = json.loads(path.read_text(encoding="utf-8"))
+    info = json.loads(raw if raw else path.read_text(encoding="utf-8"))
     missing = set(SCOPES) - set(info.get("scopes") or [])
     if missing:
         raise NotAuthorized("Google consent is missing permissions (run `python -m app.google.consent` again): " + ", ".join(sorted(m.rsplit("/", 1)[-1] for m in missing)))
@@ -50,5 +51,6 @@ def load_credentials() -> Credentials:
             creds.refresh(Request())
         except RefreshError as exc:  # revoked, or the 7-day testing-mode expiry
             raise NotAuthorized("Google consent expired or was revoked (run `python -m app.google.consent` again).") from exc
-        path.write_text(creds.to_json(), encoding="utf-8")
+        if path is not None:
+            path.write_text(creds.to_json(), encoding="utf-8")
     return creds

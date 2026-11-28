@@ -1,0 +1,7 @@
+# Evaluation tooling only (python -m app.eval.run_ragas full). Not needed to run or deploy the app.
+# ragas must be installed with --no-deps on Python 3.14 (scikit-network does not build); this file lists its pins.
+-r requirements.txt
+appdirs==1.4.4
+datasets==5.2.0
+instructor==1.18.0
+ragas==0.4.4
