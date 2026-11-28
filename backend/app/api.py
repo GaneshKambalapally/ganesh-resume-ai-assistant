@@ -60,13 +60,25 @@ def _text(content) -> str:
     return content or ""
 
 
+async def _init_schema_until_ready(store: PgStore, delay_s: float = 60.0) -> None:
+    """Create or update the tables; if the database is unreachable, keep trying instead of crashing the API."""
+    while True:
+        try:
+            await asyncio.to_thread(store.init_schema)
+            return
+        except Exception as exc:
+            log.error("database not ready (%s); retrying in %ds", type(exc).__name__, int(delay_s))
+            await asyncio.sleep(delay_s)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     s = get_settings()
+    schema_job = None
     if app.state.configure_runtime:
         if s.database_url:
             store = PgStore(s.database_url)
-            store.init_schema()
+            schema_job = asyncio.create_task(_init_schema_until_ready(store))  # chat must not depend on the database being up at start
         else:
             logging.getLogger("chat").warning("DATABASE_URL not set: interview requests are kept in memory only")
             store = MemoryStore()
@@ -82,7 +94,7 @@ async def lifespan(app: FastAPI):
     app.state.limits = UsageLimits(s.session_message_cap, s.daily_message_cap)
     jobs = [asyncio.create_task(retention.run_forever()), asyncio.create_task(google_alerts.watch_google())] if app.state.configure_runtime else []
     yield
-    for job in jobs:
+    for job in jobs + ([schema_job] if schema_job else []):
         job.cancel()
 
 

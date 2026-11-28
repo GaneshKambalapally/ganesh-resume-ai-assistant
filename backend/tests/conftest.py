@@ -4,13 +4,18 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def _reset_rate_limits():
-    """Rate-limit counters are process-wide; every test starts with empty ones."""
+def _isolate_from_local_env(monkeypatch):
+    """Rate-limit counters are process-wide, and a developer's backend/.env may set PROXY_SECRET: every test starts
+    with empty counters and no proxy secret (tests that need one set it themselves)."""
+    from app.config import get_settings
     from app.ratelimit import limiter
 
+    monkeypatch.setenv("PROXY_SECRET", "")
+    get_settings.cache_clear()
     limiter.reset()
     yield
     limiter.reset()
+    get_settings.cache_clear()
 
 
 def require_private_corpus() -> None:

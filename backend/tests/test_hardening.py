@@ -254,3 +254,30 @@ def test_root_answers_for_host_probes(monkeypatch):
             assert c.get("/").json() == {"service": "resume-assistant-api", "status": "ok"}
     finally:
         get_settings.cache_clear()
+
+
+def test_postgres_driver_is_a_declared_dependency():
+    """A deploy once crashed at startup because psycopg was installed locally but missing from requirements.txt."""
+    import importlib.util
+    from pathlib import Path
+
+    assert importlib.util.find_spec("psycopg") is not None
+    reqs = (Path(__file__).resolve().parent.parent / "requirements.txt").read_text(encoding="utf-8").lower()
+    assert "psycopg" in reqs
+
+
+def test_unreachable_database_does_not_stop_the_schema_retry_loop(monkeypatch):
+    import asyncio
+
+    from app import api
+
+    class Flaky:
+        calls = 0
+
+        def init_schema(self):
+            Flaky.calls += 1
+            if Flaky.calls < 3:
+                raise ConnectionError("database unreachable")
+
+    asyncio.run(api._init_schema_until_ready(Flaky(), delay_s=0.0))
+    assert Flaky.calls == 3
