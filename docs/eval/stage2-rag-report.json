@@ -1,0 +1,239 @@
+{
+  "retrieval": {
+    "k": 4,
+    "mode": "hybrid",
+    "n_answerable": 32,
+    "n_refusal": 6,
+    "context_precision": 0.352,
+    "context_recall": 0.922,
+    "hit_rate_at_k": 1.0,
+    "mrr": 0.948,
+    "per_item": [
+      {
+        "id": "q01",
+        "question": "What is Ganesh's notice period?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "Where is Ganesh based?",
+        "source_hit": true,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "q03",
+        "question": "Is Ganesh open to relocating or working abroad?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "Which work modes does Ganesh accept?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Is Ganesh looking for contract or full-time roles?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What are Ganesh's salary expectations?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q07",
+        "question": "What role is Ganesh targeting?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "How many years of experience does Ganesh have?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "Where does Ganesh currently work?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is Ganesh's engineering degree and from where?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "Where did Ganesh do his intermediate?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "Which school did Ganesh attend for 10th grade?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "Which certifications does Ganesh hold?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "When did Ganesh earn the Claude Certified Developer Foundations certification?",
+        "source_hit": true,
+        "precision": 0.75,
+        "recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "When did Ganesh pass the Claude Certified Associate Foundations exam?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q16",
+        "question": "What is the DHS Trusted Tester certification?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q17",
+        "question": "When did Ganesh pass the ISTQB exam?",
+        "source_hit": true,
+        "precision": 0.75,
+        "recall": 1.0
+      },
+      {
+        "id": "q18",
+        "question": "What are the stages of Ganesh's AI-assisted test automation pipeline?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q19",
+        "question": "Which technologies did Ganesh use in the test automation project?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q20",
+        "question": "What is the status of Ganesh's web-based resume chatbot project?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q21",
+        "question": "What was Ganesh's role at Wipro?",
+        "source_hit": true,
+        "precision": 0.75,
+        "recall": 1.0
+      },
+      {
+        "id": "q22",
+        "question": "What did Ganesh do earlier at TCS before becoming an Agentic AI Engineer?",
+        "source_hit": true,
+        "precision": 0.0,
+        "recall": 0.5
+      },
+      {
+        "id": "q23",
+        "question": "What is the Trapeze project?",
+        "source_hit": true,
+        "precision": 0.0,
+        "recall": 1.0
+      },
+      {
+        "id": "q24",
+        "question": "When is Ganesh available for interviews?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q25",
+        "question": "What interview formats does Ganesh offer?",
+        "source_hit": true,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "q26",
+        "question": "How can a recruiter schedule an interview?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q27",
+        "question": "What are Ganesh's long-term career goals?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q28",
+        "question": "Which industries is Ganesh interested in?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q29",
+        "question": "What recognition has Ganesh received?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q30",
+        "question": "Which tools does Ganesh use for LLM evaluation and safety?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "q31",
+        "question": "Which vector databases has Ganesh worked with?",
+        "source_hit": true,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      {
+        "id": "q32",
+        "question": "What is Ganesh's GitHub profile?",
+        "source_hit": true,
+        "precision": 0.25,
+        "recall": 1.0
+      }
+    ]
+  },
+  "full": null
+}

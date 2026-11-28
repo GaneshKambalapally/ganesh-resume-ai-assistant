@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+node_modules/
+.next/
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.qdrant_local/
+
+# Google (Stage 4)
+.google_token.json
+
+# private data: the owner's full profile documents (the site and chatbot content). Never commit.
+knowledge_base/
+pdfs_corrected/
+private/
+*.tmp.json

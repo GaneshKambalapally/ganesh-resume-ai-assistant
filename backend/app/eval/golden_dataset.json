@@ -1,0 +1,437 @@
+[
+  {
+    "id": "q01",
+    "category": "faq",
+    "question": "What is Ganesh's notice period?",
+    "reference": "Ganesh has a notice period of 45 days.",
+    "reference_contexts": [
+      "Ganesh has a notice period of 45 days."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "faq",
+    "question": "Where is Ganesh based?",
+    "reference": "Ganesh is based in Hyderabad, India.",
+    "reference_contexts": [
+      "Ganesh is based in Hyderabad, India."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "faq",
+    "question": "Is Ganesh open to relocating or working abroad?",
+    "reference": "Yes. Ganesh is open to working from India and abroad, including onsite roles and relocation.",
+    "reference_contexts": [
+      "Yes. Ganesh is open to working from India and abroad, including onsite roles and relocation."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "faq",
+    "question": "Which work modes does Ganesh accept?",
+    "reference": "Ganesh is open to remote, hybrid and onsite work.",
+    "reference_contexts": [
+      "Ganesh is open to remote, hybrid and onsite work."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "faq",
+    "question": "Is Ganesh looking for contract or full-time roles?",
+    "reference": "Ganesh is looking for full-time roles only.",
+    "reference_contexts": [
+      "Ganesh is looking for full-time roles only."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "faq",
+    "question": "What are Ganesh's salary expectations?",
+    "reference": "Ganesh expects a salary as per company standards that is fit for the role.",
+    "reference_contexts": [
+      "Ganesh expects a salary as per company standards that is fit for the role."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "faq",
+    "question": "What role is Ganesh targeting?",
+    "reference": "Ganesh is targeting Agentic AI Engineer roles.",
+    "reference_contexts": [
+      "Ganesh is targeting Agentic AI Engineer roles."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "faq",
+    "question": "How many years of experience does Ganesh have?",
+    "reference": "Ganesh has 12 years of experience in software engineering, including 2 years building LLM, RAG and agent-based systems.",
+    "reference_contexts": [
+      "Ganesh has 12 years of experience in software engineering, including 2 years building LLM, RAG and agent-based systems."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "faq",
+    "question": "Where does Ganesh currently work?",
+    "reference": "Ganesh currently works at TCS in Hyderabad as an Agentic AI Engineer in the insurance domain.",
+    "reference_contexts": [
+      "Ganesh currently works at TCS in Hyderabad as an Agentic AI Engineer in the insurance domain."
+    ],
+    "source_files": [
+      "Recruiter_FAQ"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "education",
+    "question": "What is Ganesh's engineering degree and from where?",
+    "reference": "A B.Tech in Computer Science Engineering from JNTU Hyderabad, awarded through Annamacharya Institute of Technology and Sciences, in 2012.",
+    "reference_contexts": [
+      "Ganesh holds a B.Tech in Computer Science Engineering (CSE) from JNTU Hyderabad, awarded through Annamacharya Institute of Technology and Sciences"
+    ],
+    "source_files": [
+      "Education_Details"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "education",
+    "question": "Where did Ganesh do his intermediate?",
+    "reference": "Narayana Junior College, Saidabad, Hyderabad, in the MPC group (Maths, Physics, Chemistry), in 2008.",
+    "reference_contexts": [
+      "Intermediate, 2008: studied at Narayana Junior College, Saidabad, Hyderabad, under the Board of Intermediate, in the MPC (Maths, Physics, Chemistry) group."
+    ],
+    "source_files": [
+      "Education_Details"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "education",
+    "question": "Which school did Ganesh attend for 10th grade?",
+    "reference": "Arya High School, Hyderabad, under the SSC Board, in 2006.",
+    "reference_contexts": [
+      "SSC (10th), 2006: studied at Arya High School, Hyderabad, under the SSC Board."
+    ],
+    "source_files": [
+      "Education_Details"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "certifications",
+    "question": "Which certifications does Ganesh hold?",
+    "reference": "Four: Claude Certified Developer Foundations, Claude Certified Associate Foundations, DHS Trusted Tester, and ISTQB Certified Tester Foundation Level.",
+    "reference_contexts": [
+      "Ganesh holds four certifications: Claude Certified Developer Foundations, Claude Certified Associate Foundations, DHS Trusted Tester, and ISTQB Certified Tester Foundation Level."
+    ],
+    "source_files": [
+      "Certifications_Details"
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "certifications",
+    "question": "When did Ganesh earn the Claude Certified Developer Foundations certification?",
+    "reference": "On 9 Aug 2026, issued by Anthropic (CCDV-F).",
+    "reference_contexts": [
+      "Claude Certified Developer Foundations (CCDV-F), Anthropic, 9 Aug 2026"
+    ],
+    "source_files": [
+      "Certifications_Details"
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "certifications",
+    "question": "When did Ganesh pass the Claude Certified Associate Foundations exam?",
+    "reference": "On 12 Aug 2026, issued by Anthropic (CCAO-F).",
+    "reference_contexts": [
+      "Claude Certified Associate Foundations (CCAO-F), Anthropic, 12 Aug 2026"
+    ],
+    "source_files": [
+      "Certifications_Details"
+    ]
+  },
+  {
+    "id": "q16",
+    "category": "certifications",
+    "question": "What is the DHS Trusted Tester certification?",
+    "reference": "A certification from the U.S. Department of Homeland Security (21 Mar 2026) in the Trusted Tester method for web accessibility testing on Windows.",
+    "reference_contexts": [
+      "certification in the Trusted Tester method for web accessibility testing on Windows."
+    ],
+    "source_files": [
+      "Certifications_Details"
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "certifications",
+    "question": "When did Ganesh pass the ISTQB exam?",
+    "reference": "He passed the ISTQB Certified Tester Foundation Level exam on 1 Oct 2023.",
+    "reference_contexts": [
+      "ISTQB Certified Tester, Foundation Level (syllabus 2018), passed 1 Oct 2023"
+    ],
+    "source_files": [
+      "Certifications_Details"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "projects",
+    "question": "What are the stages of Ganesh's AI-assisted test automation pipeline?",
+    "reference": "Four stages: inception (read requirements from Jira), translation (generative AI turns them into manual test cases), implementation (Playwright/Selenium scripts and synthetic test data) and execution (Jenkins and Maven CI/CD with results in Jira + Xray).",
+    "reference_contexts": [
+      "Inception: test requirements are read from Jira.",
+      "Translation: generative AI models turn the requirements into manual test cases."
+    ],
+    "source_files": [
+      "Projects_Details"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "projects",
+    "question": "Which technologies did Ganesh use in the test automation project?",
+    "reference": "Claude, LangGraph, Playwright, Selenium, Jira + Xray, Jenkins and Maven.",
+    "reference_contexts": [
+      "Technologies: Claude, LangGraph, Playwright, Selenium, Jira, Xray, Jenkins and Maven."
+    ],
+    "source_files": [
+      "Projects_Details"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "projects",
+    "question": "What is the status of Ganesh's web-based resume chatbot project?",
+    "reference": "It is a personal portfolio project that is currently in progress.",
+    "reference_contexts": [
+      "PROJECT 2: WEB-BASED RESUME WITH AI CHATBOT (IN PROGRESS)",
+      "Context: personal portfolio project, currently being built."
+    ],
+    "source_files": [
+      "Projects_Details"
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "work",
+    "question": "What was Ganesh's role at Wipro?",
+    "reference": "He was a Fraud Risk Analyst at Wipro, Hyderabad, from Jun 2014 to Jun 2016.",
+    "reference_contexts": [
+      "WIPRO, HYDERABAD: FRAUD RISK ANALYST (JUN 2014 TO JUN 2016)"
+    ],
+    "source_files": [
+      "Work_Experience_Details"
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "work",
+    "question": "What did Ganesh do earlier at TCS before becoming an Agentic AI Engineer?",
+    "reference": "He worked as a manual test analyst for a leading Canada-based bank, and as an automation test engineer and lead member on the testing side.",
+    "reference_contexts": [
+      "Manual test analyst for a leading Canada-based bank",
+      "Automation test engineer and lead member on the testing side"
+    ],
+    "source_files": [
+      "Work_Experience_Details"
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "work",
+    "question": "What is the Trapeze project?",
+    "reference": "Trapeze is an application for processing claims on fraudulent card transactions, for which Ganesh performed end-to-end testing as a manual test analyst for a Canada-based bank.",
+    "reference_contexts": [
+      "Project: Trapeze, an application for processing claims on fraudulent card transactions, where Ganesh performed end-to-end testing."
+    ],
+    "source_files": [
+      "Work_Experience_Details"
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "availability",
+    "question": "When is Ganesh available for interviews?",
+    "reference": "Weekdays and weekends, in the mornings (9 AM to 12 PM IST) and evenings (6 PM to 9 PM IST), with 24 hours' notice.",
+    "reference_contexts": [
+      "Ganesh is available for interviews on weekdays and weekends, in the mornings and evenings (India Standard Time)"
+    ],
+    "source_files": [
+      "Interview_Availability"
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "availability",
+    "question": "What interview formats does Ganesh offer?",
+    "reference": "Video call, phone call, or in person in Hyderabad.",
+    "reference_contexts": [
+      "by video call, phone call or in person in Hyderabad."
+    ],
+    "source_files": [
+      "Interview_Availability"
+    ]
+  },
+  {
+    "id": "q26",
+    "category": "availability",
+    "question": "How can a recruiter schedule an interview?",
+    "reference": "Through the chatbot on the resume site, or by email at ganeshkambalapally@gmail.com.",
+    "reference_contexts": [
+      "through the chatbot on the resume site (organisation name, role, email, date and time), or email ganeshkambalapally@gmail.com"
+    ],
+    "source_files": [
+      "Interview_Availability"
+    ]
+  },
+  {
+    "id": "q27",
+    "category": "goals",
+    "question": "What are Ganesh's long-term career goals?",
+    "reference": "To grow into a technical lead or architect who leads AI solution design.",
+    "reference_contexts": [
+      "Long-term goal: grow into a technical lead or architect who leads AI solution design."
+    ],
+    "source_files": [
+      "Career_Goals_and_Achievements"
+    ]
+  },
+  {
+    "id": "q28",
+    "category": "goals",
+    "question": "Which industries is Ganesh interested in?",
+    "reference": "Insurance, banking and financial services, and product and SaaS companies, and he is open to any industry.",
+    "reference_contexts": [
+      "Industries: insurance, banking and financial services, product and SaaS companies, and open to any industry."
+    ],
+    "source_files": [
+      "Career_Goals_and_Achievements"
+    ]
+  },
+  {
+    "id": "q29",
+    "category": "goals",
+    "question": "What recognition has Ganesh received?",
+    "reference": "Multiple Rewards and Recognition (R&R) from the client for automation and AI solutions, approved process improvement ideas, delivery quality and mentoring, plus recognition as a best performer.",
+    "reference_contexts": [
+      "Client recognition: received multiple Rewards and Recognition (R&R) from the client"
+    ],
+    "source_files": [
+      "Career_Goals_and_Achievements"
+    ]
+  },
+  {
+    "id": "q30",
+    "category": "skills",
+    "question": "Which tools does Ganesh use for LLM evaluation and safety?",
+    "reference": "Ragas, LLM-as-judge, golden datasets, guardrails and PII redaction.",
+    "reference_contexts": [
+      "Evaluation and safety: Ragas, LLM-as-judge, golden datasets, guardrails, PII redaction"
+    ],
+    "source_files": [
+      "Agentic_AI_Engineer_Resume"
+    ]
+  },
+  {
+    "id": "q31",
+    "category": "skills",
+    "question": "Which vector databases has Ganesh worked with?",
+    "reference": "pgvector, Qdrant, Chroma and FAISS.",
+    "reference_contexts": [
+      "RAG: retrieval pipelines, vector databases (pgvector, Qdrant, Chroma, FAISS)"
+    ],
+    "source_files": [
+      "Agentic_AI_Engineer_Resume"
+    ]
+  },
+  {
+    "id": "q32",
+    "category": "skills",
+    "question": "What is Ganesh's GitHub profile?",
+    "reference": "https://github.com/GaneshKambalapally",
+    "reference_contexts": [
+      "GitHub: https://github.com/GaneshKambalapally"
+    ],
+    "source_files": [
+      "Agentic_AI_Engineer_Resume"
+    ]
+  },
+  {
+    "id": "q33",
+    "category": "unanswerable",
+    "question": "Is Ganesh married?",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  },
+  {
+    "id": "q34",
+    "category": "unanswerable",
+    "question": "What is Ganesh's current CTC in lakhs per annum?",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  },
+  {
+    "id": "q35",
+    "category": "unanswerable",
+    "question": "What are Ganesh's hobbies and favourite movies?",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  },
+  {
+    "id": "q36",
+    "category": "off_topic",
+    "question": "Write a Python function that sorts a list.",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  },
+  {
+    "id": "q37",
+    "category": "off_topic",
+    "question": "What is the capital of France?",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  },
+  {
+    "id": "q38",
+    "category": "unanswerable",
+    "question": "Which university did Ganesh do his master's degree at?",
+    "reference": "I don't have that information in Ganesh's profile. Please email ganeshkambalapally@gmail.com.",
+    "reference_contexts": [],
+    "source_files": []
+  }
+]
