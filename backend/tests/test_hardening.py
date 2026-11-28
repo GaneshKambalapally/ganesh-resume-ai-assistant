@@ -245,3 +245,12 @@ def test_calendar_error_in_mcp_call_triggers_the_alert(monkeypatch):
     with pytest.raises(mcp_client.CalendarUnavailable):
         asyncio.run(mcp_client.fetch_busy(now, now + timedelta(hours=1)))
     assert seen and "consent expired" in seen[0]
+
+
+def test_root_answers_for_host_probes(monkeypatch):
+    settings(monkeypatch, proxy_secret="s3cret")
+    try:
+        with hello_client() as c:
+            assert c.get("/").json() == {"service": "resume-assistant-api", "status": "ok"}
+    finally:
+        get_settings.cache_clear()

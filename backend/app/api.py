@@ -109,6 +109,11 @@ def create_app(agent=None, configure_runtime: bool = True) -> FastAPI:
         resp.headers.setdefault("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'")
         return resp
 
+    @app.get("/")
+    def root():
+        """Hosts probe `/`; give them (and curious visitors) a plain answer instead of a 404."""
+        return {"service": "resume-assistant-api", "status": "ok"}
+
     @app.get("/health")
     def health():
         return {"status": "ok"}
