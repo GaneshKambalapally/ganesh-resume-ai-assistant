@@ -15,7 +15,7 @@ Web-based resume for Ganesh Kambalapally with an AI chat assistant. The assistan
 
 ## Current state
 
-Stages 1-6 are built and approved (Stage 6 was verified live: approval creates the calendar event and sends the acceptance email). Stage 7 (hardening and deployment) is in progress: rate limits, `PROXY_SECRET`, security headers, retention, privacy page, CI, Dockerfile and `docs/RUNBOOK.md` are built; hosting accounts, Turnstile and the production deploy wait on the owner (see the status note in `docs/STAGES.md`). The repo is public, so private data must stay out of it (see Repository policy).
+Stages 1-6 are built and approved (Stage 6 was verified live: approval creates the calendar event and sends the acceptance email). Stage 7 (hardening and deployment) is in progress: rate limits, `PROXY_SECRET`, security headers, retention, privacy page, CI, Dockerfile and `docs/RUNBOOK.md` are built. **Deployed and verified live (2026-11-29):** website on Vercel (`https://ganesh-resume-ai-assistant.vercel.app`, root `frontend`), API on a Hugging Face Space (`https://ganeshkambalapally-resume-assistant-api.hf.space`, redeploy with `scripts/deploy_hf_space.py --push`, `HF_TOKEN` in the owner's own terminal). Turnstile and monitoring are still open (see `docs/STAGES.md`). Do not run the local backend while the Space is live: both register the same Telegram webhook. The repo is public, so private data must stay out of it (see Repository policy).
 
 ## Commands
 
@@ -61,6 +61,7 @@ Backend (from `backend/`, Python 3.14; activate `.venv`; set `PYTHONIOENCODING=u
 - **Models:** Groq models have separate daily token limits. Order is `GROQ_MODEL` then `GROQ_FALLBACK_MODELS` (the 120b model is the reliable one for tool calls; the 20b one sometimes mishandles terse scheduling messages). Fallback triggers on errors only.
 - **Twilio WhatsApp was dropped:** trial senders only send fixed templates. Telegram replaced it.
 - **Tunnel:** in dev `PUBLIC_BASE_URL` is a free cloudflared quick tunnel whose address changes on restart; the API re-registers the Telegram webhook at every start.
+- **Hugging Face Space:** free accounts only get ZeroGPU. `deploy/hf_space/server.py` mounts a hidden Gradio page with an `@spaces.GPU` function (`ssr_mode=False`) to satisfy it; without that the Space errors or port 7860 is taken. `DATABASE_URL` must be the Supabase Session pooler (`postgres.<ref>@...pooler.supabase.com:5432`). Chat session ids must be long enough to pass validation.
 - **Tool quirk:** multi-line Python or shell heredocs with backslashes get mangled in this environment; write files with the Write/Edit tools.
 
 ## Content rules

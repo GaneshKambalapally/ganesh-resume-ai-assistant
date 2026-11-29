@@ -7,7 +7,7 @@ How to run, change and repair the site. Secrets are named here, never written. C
 | Part | Where | Needs |
 |---|---|---|
 | Website (Next.js) | Vercel (production) or `npm run dev` (local) | `BACKEND_URL`, `PROXY_SECRET`, `NEXT_PUBLIC_SITE_URL` |
-| API (FastAPI) | a container host, or `uvicorn app.api:app --port 8000` | all keys in `backend/.env.example` |
+| API (FastAPI) | Hugging Face Space `GaneshKambalapally/resume-assistant-api` (redeploy: `python scripts/deploy_hf_space.py --space GaneshKambalapally/resume-assistant-api --push` with `HF_TOKEN` set), or `uvicorn app.api:app --port 8000` locally | all keys in `backend/.env.example` |
 | Vector search | Qdrant Cloud, collection `profile_kb` | `QDRANT_URL`, `QDRANT_API_KEY` |
 | Requests database | Supabase Postgres | `DATABASE_URL` |
 | LLM | Groq | `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_FALLBACK_MODELS` |
@@ -82,6 +82,6 @@ Requests that are decided or expired are deleted automatically after `RETENTION_
 ## 7. Deploy checklist
 
 1. Google consent screen: **Publish app** (In production), or accept re-signing in every 7 days. Reconnect, then put the token JSON in `GOOGLE_TOKEN_JSON`.
-2. API host (builds `backend/Dockerfile`): set every key from `backend/.env.example`, plus `PUBLIC_BASE_URL` (the API's own public address), `PROXY_SECRET`, `CORS_ORIGINS` left empty. Leave `GOOGLE_FAKE_*` unset.
+2. API host (Hugging Face Space, secrets under Settings, Variables and secrets; `DATABASE_URL` must be the Supabase Session pooler address): set every key from `backend/.env.example`, plus `PUBLIC_BASE_URL` (the API's own public address), `PROXY_SECRET`, `CORS_ORIGINS` left empty. Leave `GOOGLE_FAKE_*` unset.
 3. Website host (Vercel, root directory `frontend`): `BACKEND_URL` (the API address), `PROXY_SECRET`, `NEXT_PUBLIC_SITE_URL`.
 4. After deploy: `GET <api>/health`; open the site; send a chat message; make one real test booking, tap Approve in Telegram, check the calendar and the email, then delete the test data.
