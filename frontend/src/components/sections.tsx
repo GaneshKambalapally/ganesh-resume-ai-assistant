@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { profile, type Role } from "@/content/profile";
 import { OpenChatButton } from "./OpenChatButton";
 
-// Portfolio sections in the owner's ganesh-portfolio.html style (navy hero, blue accent, light/dark cards).
+// Portfolio sections in the purple-to-cyan style of the reference page (gradient hero, big display type).
 // All content comes from src/content/profile.ts (the real resume), not from the HTML sample.
 
 function Section({
@@ -22,10 +22,10 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`px-4 py-14 sm:px-8 ${alt ? "bg-background" : "bg-surface"}`}>
-      <div className="mx-auto max-w-5xl">
-        <p className="mb-1 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-accent">{label}</p>
-        <h2 id={`${id}-title`} className="mb-8 text-[clamp(1.5rem,3vw,2.2rem)] font-extrabold text-foreground">
+    <section id={id} aria-labelledby={`${id}-title`} className={`px-4 py-20 sm:px-8 ${alt ? "bg-background" : "bg-surface"}`}>
+      <div className="mx-auto max-w-6xl">
+        <p className="mb-2 inline-block rounded-full bg-accent-soft px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-accent">{label}</p>
+        <h2 id={`${id}-title`} className="mb-10 font-display text-[clamp(2rem,5vw,3.5rem)] font-black leading-none tracking-[-0.04em] text-foreground">
           {title} {accent && <span className="text-accent">{accent}</span>}
         </h2>
         {children}
@@ -35,38 +35,36 @@ function Section({
 }
 
 export function Hero() {
-  const [first, last] = profile.name.split(" ");
   return (
-    <section id="home" aria-labelledby="hero-title" className="bg-navy px-4 pb-10 pt-10 sm:px-8">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-12">
-        <div className="min-w-[260px] flex-1">
-          <p className="mb-4 inline-block rounded-full border border-brand/40 bg-brand/20 px-4 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-brand-light">
-            Open to new opportunities
-          </p>
-          <h1 id="hero-title" className="text-[clamp(2.2rem,6vw,3.6rem)] font-extrabold leading-[1.1] text-white">
-            {first}
-            <br />
-            <span className="text-brand-light">{last}</span>
+    <section id="home" aria-labelledby="hero-title" className="hero-gradient overflow-hidden px-4 pb-16 pt-10 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center text-center text-navy">
+          <div className="relative mb-6 h-28 w-28">
+            <Image
+              src="/ganesh-avatar.png"
+              alt={`Avatar of ${profile.name}`}
+              width={192}
+              height={192}
+              priority
+              className="h-full w-full rounded-full border-4 border-white object-cover object-center shadow-lg"
+            />
+            <span className="absolute -right-6 bottom-0 whitespace-nowrap rounded-full bg-navy px-2.5 py-1 text-[0.62rem] font-extrabold tracking-wide text-brand-light">
+              12 YRS EXP
+            </span>
+          </div>
+          <h1 id="hero-title" className="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
+            Ganesh Kambalapally
           </h1>
-          <p className="mt-1 text-lg font-semibold text-slate-300">{profile.headline}</p>
-          <p className="mt-3 max-w-lg text-[0.97rem] leading-relaxed text-slate-400">{profile.tagline}</p>
+          <p className="mt-3 font-display text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-tight">{profile.headline}</p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-navy/80">{profile.tagline}</p>
 
-          <dl className="my-5 flex flex-wrap items-start gap-7">
-            {profile.stats.map((s) => (
-              <div key={s.label} className="flex flex-col">
-                <dd className="order-first text-3xl font-extrabold leading-none text-brand-light">{s.value}</dd>
-                <dt className="mt-1 max-w-32 text-[0.68rem] uppercase tracking-wider text-slate-400">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-
-          <div className="flex flex-wrap gap-3">
-            <OpenChatButton className="rounded-lg border-2 border-brand bg-brand px-6 py-3 text-sm font-bold text-white hover:brightness-110">
-              Ask my AI assistant
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <OpenChatButton className="rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white hover:bg-black">
+              Ask my AI assistant <span aria-hidden="true">→</span>
             </OpenChatButton>
             <OpenChatButton
               message="I would like to schedule an interview"
-              className="rounded-lg border-2 border-white/25 px-6 py-3 text-sm font-bold text-white hover:border-brand-light hover:text-brand-light"
+              className="rounded-xl border-2 border-navy px-6 py-3 text-sm font-semibold text-navy hover:bg-navy hover:text-white"
             >
               Schedule an interview
             </OpenChatButton>
@@ -74,25 +72,20 @@ export function Hero() {
               href={profile.resumePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border-2 border-white/25 px-6 py-3 text-sm font-bold text-white hover:border-brand-light hover:text-brand-light"
+              className="rounded-xl border-2 border-navy px-6 py-3 text-sm font-semibold text-navy hover:bg-navy hover:text-white"
             >
               View full resume (PDF)
             </a>
           </div>
-        </div>
 
-        <div className="relative h-44 w-44 shrink-0 sm:h-48 sm:w-48">
-          <Image
-            src="/ganesh-avatar.png"
-            alt={`Avatar of ${profile.name}`}
-            width={384}
-            height={384}
-            priority
-            className="h-full w-full rounded-full border-[3px] border-brand object-cover object-center"
-          />
-          <span className="absolute -right-2 bottom-1.5 whitespace-nowrap rounded-full bg-gold px-2.5 py-1 text-[0.62rem] font-extrabold tracking-wide text-navy">
-            12 YRS EXP
-          </span>
+          <dl className="mt-9 flex flex-wrap justify-center gap-x-10 gap-y-4">
+            {profile.stats.map((s) => (
+              <div key={s.label} className="flex flex-col items-center">
+                <dd className="order-first font-display text-3xl font-black leading-none">{s.value}</dd>
+                <dt className="mt-1 max-w-32 text-[0.68rem] font-medium uppercase tracking-wider text-navy/80">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -143,7 +136,7 @@ export function Skills() {
     <Section id="skills" label="Expertise" title="Core" accent="Skills">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {profile.skills.map((g) => (
-          <div key={g.group} className="rounded-2xl border border-border bg-background p-5">
+          <div key={g.group} className="rounded-3xl border border-border bg-background p-5">
             <h3 className="mb-3 text-[0.7rem] font-bold uppercase tracking-[0.15em] text-accent">{g.group}</h3>
             <ul className="flex flex-wrap gap-1.5">
               {g.items.map((i) => (
@@ -164,7 +157,7 @@ export function Experience() {
     <Section id="experience" label="Career journey" title="Work" accent="Experience" alt>
       <ol className="grid gap-5 md:grid-cols-2">
         {profile.experience.map((job) => (
-          <li key={job.company} className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+          <li key={job.company} className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h3 className="font-bold text-foreground">{job.company}</h3>
@@ -198,7 +191,7 @@ export function Projects() {
     <Section id="projects" label="Portfolio" title="Key" accent="Projects">
       <div className="grid gap-5 md:grid-cols-2">
         {profile.projects.map((p, i) => (
-          <article key={p.name} className="relative overflow-hidden rounded-2xl border border-brand/25 bg-navy p-6 text-white">
+          <article key={p.name} className="relative overflow-hidden rounded-3xl border border-brand/25 bg-navy p-6 text-white">
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand to-brand-light" />
             <div className="flex items-start justify-between">
               <span aria-hidden="true" className="text-2xl">{i === 0 ? "🧪" : "💬"}</span>
@@ -228,7 +221,7 @@ export function Certifications() {
     <Section id="certifications" label="Credentials" title="" accent="Certifications" alt>
       <div className="grid gap-4 sm:grid-cols-2">
         {profile.certifications.map((c, i) => (
-          <div key={c.name} className="relative flex items-start gap-3 overflow-hidden rounded-2xl border border-brand/20 bg-navy p-5 text-white">
+          <div key={c.name} className="relative flex items-start gap-3 overflow-hidden rounded-3xl border border-brand/20 bg-navy p-5 text-white">
             <span aria-hidden="true" className="text-2xl">
               {certIcons[i] ?? "🏅"}
             </span>
@@ -254,7 +247,7 @@ export function Education() {
     <Section id="education" label="Academic background" title="" accent="Education">
       <div className="grid gap-4 md:grid-cols-3">
         {profile.education.map((e, i) => (
-          <div key={e.level} className="flex items-start gap-4 rounded-2xl border border-border bg-background p-5 shadow-sm">
+          <div key={e.level} className="flex items-start gap-4 rounded-3xl border border-border bg-background p-5 shadow-sm">
             <span aria-hidden="true" className="text-3xl">
               {i === 0 ? "🎓" : "📘"}
             </span>

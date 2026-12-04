@@ -18,7 +18,7 @@ export const profile = {
   name: "Ganesh Kambalapally",
   headline: "Agentic AI Engineer",
   tagline:
-    "12 years in software engineering, 2 of them building LLM, RAG and agent-based systems. I turn requirements into tested, observable AI-assisted pipelines.",
+    "12 years in software engineering, including 2 years building LLM, RAG and agent-based systems. I turn requirements into tested, observable AI-assisted pipelines.",
   location: "Hyderabad, India",
   email: "ganeshkambalapally@gmail.com",
   phone: "+91 95058 42922", // as on the owner's resume
@@ -26,8 +26,8 @@ export const profile = {
   links: { linkedin: "https://www.linkedin.com/in/ganesh-kambalapally-7a3048249", github: "https://github.com/GaneshKambalapally" } as { linkedin: string; github: string },
   resumePdf: "/Ganesh_Kambalapally_Resume.pdf",
   stats: [
-    { value: "12", label: "years in software engineering" },
-    { value: "2", label: "years building LLM and agent systems" },
+    { value: "12 yrs", label: "in software engineering" },
+    { value: "2 yrs", label: "building LLM and agent systems" },
     { value: "4", label: "certifications" },
     { value: "45 days", label: "notice period" },
   ],

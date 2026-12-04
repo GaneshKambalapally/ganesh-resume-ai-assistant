@@ -4,28 +4,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
+  --background: #faf5ff;
   --surface: #ffffff;
-  --surface-2: #eff6ff;
-  --foreground: #1e293b;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --accent: #2563eb;
+  --surface-2: #f3e8ff;
+  --foreground: #1a0b2e;
+  --muted: #5b4b73;
+  --border: #e6d6f7;
+  --accent: #7a12c9;
   --accent-fg: #ffffff;
-  --accent-soft: #eff6ff;
+  --accent-soft: #f3e8ff;
   --ok: #047857;
 }
 
 .dark {
-  --background: #0d1b33;
-  --surface: #12234a;
-  --surface-2: #1a2d5a;
-  --foreground: #e6ebf5;
-  --muted: #a8b6cf;
-  --border: #25365f;
-  --accent: #60a5fa;
-  --accent-fg: #0a1628;
-  --accent-soft: #1a2d5a;
+  --background: #12061f;
+  --surface: #1c0b30;
+  --surface-2: #2a1245;
+  --foreground: #f3eaff;
+  --muted: #c4b0de;
+  --border: #3a1d5c;
+  --accent: #d0a0ff;
+  --accent-fg: #12061f;
+  --accent-soft: #2a1245;
   --ok: #34d399;
 }
 
@@ -40,11 +40,12 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
-  /* fixed brand palette (same in both themes), from the owner's portfolio style */
-  --color-navy: #0a1628;
-  --color-brand: #2563eb;
-  --color-brand-light: #60a5fa;
+  /* fixed brand palette (same in both themes): purple-to-cyan, after the reference page */
+  --color-navy: #1a0b2e;
+  --color-brand: #8b1fe0;
+  --color-brand-light: #a5f3fc;
   --color-gold: #f59e0b;
+  --font-display: var(--font-lexend), var(--font-geist-sans), system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -82,3 +83,14 @@ body {
 .typing-dot { animation: blink 1.2s infinite; }
 .typing-dot:nth-child(2) { animation-delay: 0.2s; }
 .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.hero-gradient {
+  background: linear-gradient(180deg, #4f0388 0%, #8e12dd 28%, #b83bff 50%, #d9b8ff 74%, #aef7ff 100%);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  color: #a5f3fc;
+}

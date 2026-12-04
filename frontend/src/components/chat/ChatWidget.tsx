@@ -14,18 +14,6 @@ const SUGGESTIONS = [
   "I would like to schedule an interview",
 ];
 
-function RobotIcon({ className = "h-6 w-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <rect x="4" y="8" width="16" height="11" rx="3" />
-      <path d="M12 8V4M9.5 4h5" />
-      <circle cx="9" cy="13" r="1" fill="currentColor" />
-      <circle cx="15" cy="13" r="1" fill="currentColor" />
-      <path d="M9.5 16.5h5" />
-    </svg>
-  );
-}
-
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -81,18 +69,18 @@ export function ChatWidget() {
   return (
     <>
       {!open && (
-        <button
-          ref={launcherRef}
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open chat assistant"
-          className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand bg-accent shadow-lg hover:opacity-90"
-        >
-          <Image src="/ganesh-avatar.png" alt="" width={112} height={112} className="h-full w-full rounded-full object-cover object-center" />
-          <span aria-hidden="true" className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-accent text-accent-fg">
-            <RobotIcon className="h-3.5 w-3.5" />
-          </span>
-        </button>
+        <div className="fixed bottom-4 right-4 z-50">
+          <button
+            ref={launcherRef}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open chat assistant"
+            className="relative flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-white bg-brand shadow-xl ring-1 ring-black/10 transition-transform hover:scale-105"
+          >
+            <Image src="/ganesh-avatar.png" alt="" width={128} height={128} className="h-full w-full rounded-full object-cover object-center" />
+            <span aria-hidden="true" className="absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-white bg-[#4ade80]" />
+          </button>
+        </div>
       )}
 
       {open && (
